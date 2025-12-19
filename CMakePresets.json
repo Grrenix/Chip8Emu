@@ -1,0 +1,169 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 20
+    },
+    "configurePresets": [
+        {
+            "name": "vcpkg-base",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+            }
+        },
+        {
+            "name": "windows-base",
+            "hidden": true,
+            "inherits": "vcpkg-base",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "cacheVariables": {
+                "VCPKG_TARGET_TRIPLET": "x64-windows"
+            }
+        },
+        {
+            "name": "linux-base",
+            "hidden": true,
+            "inherits": "vcpkg-base",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Linux"
+            },
+            "cacheVariables": {
+                "VCPKG_TARGET_TRIPLET": "x64-linux"
+            }
+        },
+        {
+            "name": "macos-base",
+            "hidden": true,
+            "inherits": "vcpkg-base",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Darwin"
+            },
+            "cacheVariables": {
+                "VCPKG_TARGET_TRIPLET": "x64-osx"
+            }
+        },
+        {
+            "name": "windows-ninja-msvc-debug",
+            "displayName": "Windows · Ninja Debug (MSVC)",
+            "inherits": "windows-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/windows-ninja-msvc-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDebugDLL"
+            }
+        },
+        {
+            "name": "windows-ninja-msvc-release",
+            "displayName": "Windows · Ninja Release (MSVC)",
+            "inherits": "windows-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/windows-ninja-msvc-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+            }
+        },
+        {
+            "name": "windows-ninja-clang-debug",
+            "displayName": "Windows · Ninja Debug (clang-cl)",
+            "inherits": "windows-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/windows-ninja-clang-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_COMPILER": "clang-cl",
+                "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDebugDLL"
+            }
+        },
+        {
+            "name": "windows-ninja-clang-release",
+            "displayName": "Windows · Ninja Release (clang-cl)",
+            "inherits": "windows-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/windows-ninja-clang-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_COMPILER": "clang-cl",
+                "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+            }
+        },
+        {
+            "name": "linux-ninja-gcc-debug",
+            "displayName": "Linux · Ninja Debug (GCC)",
+            "inherits": "linux-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/linux-ninja-gcc-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_COMPILER": "g++"
+            }
+        },
+        {
+            "name": "linux-ninja-gcc-release",
+            "displayName": "Linux · Ninja Release (GCC)",
+            "inherits": "linux-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/linux-ninja-gcc-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_COMPILER": "g++"
+            }
+        },
+        {
+            "name": "linux-ninja-clang-debug",
+            "displayName": "Linux · Ninja Debug (Clang)",
+            "inherits": "linux-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/linux-ninja-clang-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        },
+        {
+            "name": "linux-ninja-clang-release",
+            "displayName": "Linux · Ninja Release (Clang)",
+            "inherits": "linux-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/linux-ninja-clang-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        },
+        {
+            "name": "macos-ninja-clang-debug",
+            "displayName": "macOS · Ninja Debug (Clang)",
+            "inherits": "macos-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/macos-ninja-clang-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        },
+        {
+            "name": "macos-ninja-clang-release",
+            "displayName": "macOS · Ninja Release (Clang)",
+            "inherits": "macos-base",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/macos-ninja-clang-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        }
+    ]
+}
